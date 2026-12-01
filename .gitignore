@@ -1,0 +1,4 @@
+node_modules/
+legado-react/node_modules/
+legado-react/dist/
+.DS_Store

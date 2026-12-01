@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoGuessNight</title>
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="css/geo.css">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ═════════════ ABERTURA ═════════════ -->
+
+      <!-- 1 · CAPA -->
+      <section class="capa" data-timing="20">
+        <svg class="globo" viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <clipPath id="esfera"><circle cx="150" cy="150" r="130" /></clipPath>
+            <radialGradient id="luz" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#3fd1ff" /><stop offset="1" stop-color="#0b3a6e" /></radialGradient>
+          </defs>
+          <circle cx="150" cy="150" r="130" fill="url(#luz)" />
+          <g clip-path="url(#esfera)" fill="#2ee88f" opacity=".9">
+            <path d="M60,70 C90,50 130,60 140,85 C150,110 120,120 110,150 C100,180 80,190 70,170 C55,140 40,110 60,70Z" />
+            <path d="M165,60 C200,50 245,70 255,100 C262,125 240,130 225,120 C205,108 185,120 175,105 C165,92 150,70 165,60Z" />
+            <path d="M175,140 C200,135 225,150 220,185 C215,220 190,250 175,240 C160,228 170,200 160,180 C152,162 160,143 175,140Z" />
+          </g>
+          <g fill="none" stroke="#ffffff40" stroke-width="1.5" clip-path="url(#esfera)">
+            <ellipse cx="150" cy="150" rx="130" ry="45" /><ellipse cx="150" cy="150" rx="55" ry="130" /><line x1="20" y1="150" x2="280" y2="150" />
+          </g>
+          <g transform="translate(196,96)">
+            <path d="M0,-34 C-19,-34 -30,-20 -30,-6 C-30,14 0,40 0,40 C0,40 30,14 30,-6 C30,-20 19,-34 0,-34Z" fill="#ff4fa3" stroke="#fff" stroke-width="4" />
+            <circle cx="0" cy="-6" r="10" fill="#fff" />
+          </g>
+        </svg>
+        <h1><span class="geo">Geo</span>GuessNight</h1>
+        <p class="sub">Como os profissionais descobrem onde estão, olhando uma única foto</p>
+        <p class="lema">OBSERVE · PENSE · ARRISQUE</p>
+        <aside class="notes">Boa noite! Hoje a gente vai aprender a pensar como os profissionais de GeoGuessr: gente que olha
+          UMA foto de rua e diz o país em segundos. E vocês vão jogar o tempo todo, pelo celular. ~20 s.</aside>
+      </section>
+
+      <!-- 2 · ENTRE NO JOGO (ao vivo: sala de espera com QR) -->
+      <section class="vivo" data-jogo="espera" data-timing="60">
+        <span class="selo">AO VIVO</span>
+        <h2>Pega o celular 📱</h2>
+        <p class="lead">Aponte a câmera para o QR code, escolha um avatar e um nome. Quem chegar atrasado entra a
+          qualquer momento.</p>
+        <p class="dica">Se o jogo não aparecer: confira a internet ou a URL do jogo (tecla <kbd>U</kbd>)</p>
+        <aside class="notes">Deixe o QR na tela enquanto as pessoas entram. NÃO aperte Enter aqui: o jogo começa no
+          primeiro aquecimento. Fale: "a noite toda tem rodadas valendo ponto, então já entra agora". ~60 s.</aside>
+      </section>
+
+      <!-- 3 · ROTEIRO -->
+      <section data-timing="25">
+        <div class="kicker">Roteiro da noite</div>
+        <h2>5 atos, 5 aquecimentos e um grande jogo</h2>
+        <svg class="rota" viewBox="0 0 1700 620" width="100%">
+          <path d="M40,330 C90,300 150,230 230,240 C320,250 380,420 480,420 C580,420 640,240 740,240 C840,240 900,420 1000,420 C1100,420 1160,240 1260,240 C1360,240 1440,420 1530,400 C1600,385 1640,340 1665,330"
+            fill="none" stroke="var(--bg-3)" stroke-width="30" stroke-linecap="round" />
+          <path id="rota-via" d="M40,330 C90,300 150,230 230,240 C320,250 380,420 480,420 C580,420 640,240 740,240 C840,240 900,420 1000,420 C1100,420 1160,240 1260,240 C1360,240 1440,420 1530,400 C1600,385 1640,340 1665,330"
+            fill="none" stroke="var(--faint)" stroke-width="3" stroke-dasharray="14 12" stroke-linecap="round" />
+          <g><circle r="13" fill="#ff4fa3" stroke="var(--bg)" stroke-width="5" />
+            <animateMotion dur="16s" repeatCount="indefinite"><mpath href="#rota-via" /></animateMotion>
+          </g>
+          <g class="parada" style="--i:0"><circle cx="230" cy="240" r="38" fill="var(--sec1)" /><text x="230" y="251" class="rt-n" text-anchor="middle">1</text>
+            <text x="230" y="120" class="rt-t" text-anchor="middle">Pensar como pro</text><text x="230" y="156" class="rt-d" text-anchor="middle">eliminar, não chutar</text><text x="230" y="190" class="rt-s" text-anchor="middle" fill="var(--sec1)">+ AQUECIMENTO 1</text></g>
+          <g class="parada" style="--i:1"><circle cx="480" cy="420" r="38" fill="var(--sec2)" /><text x="480" y="431" class="rt-n" text-anchor="middle">2</text>
+            <text x="480" y="508" class="rt-t" text-anchor="middle">Câmera e estrada</text><text x="480" y="544" class="rt-d" text-anchor="middle">metas do Google, mão, faixas</text><text x="480" y="578" class="rt-s" text-anchor="middle" fill="var(--sec2)">+ AQUECIMENTO 2</text></g>
+          <g class="parada" style="--i:2"><circle cx="740" cy="240" r="38" fill="var(--sec3)" /><text x="740" y="251" class="rt-n" text-anchor="middle">3</text>
+            <text x="740" y="120" class="rt-t" text-anchor="middle">Placas e postes</text><text x="740" y="156" class="rt-d" text-anchor="middle">PARE, STOP, ALTO…</text><text x="740" y="190" class="rt-s" text-anchor="middle" fill="var(--sec3)">+ AQUECIMENTO 3</text></g>
+          <g class="parada" style="--i:3"><circle cx="1000" cy="420" r="38" fill="var(--sec4)" /><text x="1000" y="431" class="rt-n" text-anchor="middle">4</text>
+            <text x="1000" y="508" class="rt-t" text-anchor="middle">Idiomas</text><text x="1000" y="544" class="rt-d" text-anchor="middle">alfabetos e letras-chave</text><text x="1000" y="578" class="rt-s" text-anchor="middle" fill="var(--sec4)">+ AQUECIMENTO 4</text></g>
+          <g class="parada" style="--i:4"><circle cx="1260" cy="240" r="38" fill="var(--sec5)" /><text x="1260" y="251" class="rt-n" text-anchor="middle">5</text>
+            <text x="1260" y="120" class="rt-t" text-anchor="middle">Natureza e sol</text><text x="1260" y="156" class="rt-d" text-anchor="middle">hemisfério, solo, plantas</text><text x="1260" y="190" class="rt-s" text-anchor="middle" fill="var(--sec5)">+ AQUECIMENTO 5</text></g>
+          <g class="parada" style="--i:5"><circle cx="1530" cy="400" r="46" fill="var(--sec6)" /><text x="1530" y="413" class="rt-n" text-anchor="middle" style="font-size:36px">🏆</text>
+            <text x="1530" y="496" class="rt-t" text-anchor="middle">O Grande Jogo</text><text x="1530" y="532" class="rt-d" text-anchor="middle">15 rodadas, mapa,</text><text x="1530" y="562" class="rt-d" text-anchor="middle">times, apostas e duelo</text></g>
+        </svg>
+        <aside class="notes">A cada ato tem uma rodada de aquecimento que já vale ponto. Quem prestar atenção chega no
+          Grande Jogo na frente. ~25 s.</aside>
+      </section>
+
+      <!-- ═════════════ ATO 1 · COMO UM PRO PENSA ═════════════ -->
+
+      <section class="ato" data-sec="1" data-timing="10">
+        <div class="num">01</div>
+        <h2>Como um pro pensa</h2>
+        <p class="lead">Ninguém "sabe" onde é. Eles vão riscando o mapa até sobrar um lugar.</p>
+        <aside class="notes">Primeiro ato: a mentalidade. ~10 s.</aside>
+      </section>
+
+      <!-- O JOGO -->
+      <section data-sec="1" data-timing="45">
+        <div class="kicker">O jogo</div>
+        <h2>GeoGuessr em 30 segundos</h2>
+        <div class="grid g2" style="gap:50px; align-items:start">
+          <div class="col">
+            <div class="card fragment sobe"><h3>📍 Você cai num lugar aleatório</h3><p>Uma foto do Google Street View. Sem nome de cidade, sem GPS.</p></div>
+            <div class="card fragment sobe"><h3>🗺️ Marca um palpite no mapa</h3><p>Quanto mais perto, mais pontos: até <b class="hl">5.000 por rodada</b>, 5 rodadas por partida.</p></div>
+            <div class="card fragment sobe"><h3>🇸🇪 Criado em 2013</h3><p>Pelo sueco Anton Wallén. Hoje tem liga, ranking, campeonato mundial e transmissão ao vivo.</p></div>
+          </div>
+          <div class="col">
+            <div class="card acc fragment sobe"><span class="tag">MOVING</span><p style="margin-top:12px">Pode andar pela rua procurando placas.</p></div>
+            <div class="card acc fragment sobe"><span class="tag">NO MOVE</span><p style="margin-top:12px">Não anda: só gira e dá zoom.</p></div>
+            <div class="card acc fragment sobe"><span class="tag">NMPZ</span><p style="margin-top:12px"><b>No Move, Pan or Zoom.</b> Uma imagem parada. É o modo dos profissionais, e é o que vocês vão jogar hoje.</p></div>
+          </div>
+        </div>
+        <aside class="notes">Explique o básico. Destaque o NMPZ: uma imagem só, sem andar nem girar. É exatamente o formato
+          do nosso jogo no celular. ~45 s.</aside>
+      </section>
+
+      <!-- ELIMINAR -->
+      <section data-sec="1" data-timing="45">
+        <div class="kicker">A mentalidade</div>
+        <h2>Eles não adivinham. <span class="hl">Eliminam.</span></h2>
+        <div class="grid" style="grid-template-columns: 1fr 1.1fr; gap:60px; align-items:center">
+          <div class="funil">
+            <div class="nivel fragment sobe" style="--i:0; width:100%">🌍 Hemisfério<small>sol, estações, vegetação</small></div>
+            <div class="nivel fragment sobe" style="--i:1; width:86%">🧭 Continente<small>mão de direção, arquitetura</small></div>
+            <div class="nivel fragment sobe" style="--i:2; width:72%">🏳️ País<small>idioma, placas, postes, faixas</small></div>
+            <div class="nivel fragment sobe" style="--i:3; width:58%">📍 Região<small>DDD, placas de rodovia, solo</small></div>
+          </div>
+          <div class="col">
+            <p class="lead fragment sobe">Cada pista não diz <b>onde é</b>. Ela diz <b class="hl">onde NÃO é</b>.</p>
+            <div class="card fragment sobe"><p style="font-size:38px">"Carros na esquerda" → risca <b class="hl">2/3 do planeta</b> de uma vez.</p></div>
+            <div class="card fragment sobe"><p style="font-size:38px">"Placa em alfabeto latino" → risca Rússia, Grécia, Oriente Médio, Ásia…</p></div>
+          </div>
+        </div>
+        <aside class="notes">O funil: do mais grosso para o mais fino. A frase-chave: cada pista diz onde NÃO é. ~45 s.</aside>
+      </section>
+
+      <!-- META x PISTA -->
+      <section data-sec="1" data-timing="45">
+        <div class="kicker">Vocabulário</div>
+        <h2>Pista × <span class="hl">meta</span></h2>
+        <div class="grid g2" style="gap:40px">
+          <div class="card fragment sobe">
+            <div class="ico">🌳</div>
+            <h3>Pista</h3>
+            <p>Algo do <b>mundo real</b>: idioma, placa, poste, faixa pintada, solo, vegetação, arquitetura.</p>
+          </div>
+          <div class="card acc fragment sobe">
+            <div class="ico">📷</div>
+            <h3>Meta</h3>
+            <p>Algo do <b>jeito que o Google fotografou</b>: a geração da câmera, o carro que aparece na foto, a qualidade
+              da imagem. Não tem nada a ver com o país em si, mas entrega o país.</p>
+          </div>
+        </div>
+        <div class="card fragment sobe" style="margin-top:34px; text-align:center">
+          <p style="font-size:44px; color:var(--text)">🧠 Regra de ouro: <b class="hl">nunca confie em uma pista só.</b> Junte três que apontam para o mesmo lugar.</p>
+        </div>
+        <aside class="notes">Meta é o "macete" do jogo: uma pista que vem do Google, não do país. Regra das 3 pistas: palmeira
+          sozinha não prova nada (tem palmeira no mundo inteiro). ~45 s.</aside>
+      </section>
+
+      <!-- 10 SEGUNDOS -->
+      <section data-sec="1" data-timing="45">
+        <div class="kicker">O raciocínio</div>
+        <h2>O que passa na cabeça de um pro em 10 segundos</h2>
+        <div class="linha-tempo">
+          <div class="card fragment sobe"><div class="t">0 s</div><h3>☀️ Céu e sol</h3><p>De que lado está o sol? Hemisfério norte ou sul?</p></div>
+          <div class="card fragment sobe"><div class="t">2 s</div><h3>🚗 Mão</h3><p>Carros na esquerda ou na direita?</p></div>
+          <div class="card fragment sobe"><div class="t">4 s</div><h3>🛣️ Faixas</h3><p>Central amarela ou branca? E a borda?</p></div>
+          <div class="card fragment sobe"><div class="t">6 s</div><h3>🔤 Escrita</h3><p>Que alfabeto? Que letras estranhas?</p></div>
+          <div class="card fragment sobe"><div class="t">8 s</div><h3>⚡ Postes</h3><p>Madeira, concreto, furos? E os balizadores?</p></div>
+          <div class="card acc fragment sobe"><div class="t">10 s</div><h3>📍 Clique</h3><p>As pistas concordam? Marca no mapa.</p></div>
+        </div>
+        <p class="lead fragment sobe" style="margin-top:46px">Vocês vão fazer exatamente isso. <b class="hl">Agora.</b></p>
+        <aside class="notes">Mostre a ordem: do que se vê de longe (céu) ao detalhe (postes). Gancho para o primeiro aquecimento. ~45 s.</aside>
+      </section>
+
+      <!-- AO VIVO · AQUECIMENTO 1 -->
+      <section class="vivo" data-sec="6" data-jogo="aquecimento-1" data-timing="80">
+        <span class="selo">AO VIVO · AQUECIMENTO 1</span>
+        <h2>Onde estamos?</h2>
+        <p class="lead">Use o roteiro dos 10 segundos. Responda no celular.</p>
+        <p class="dica"><kbd>Enter</kbd> avança o jogo · <kbd>→</kbd> volta para os slides</p>
+        <aside class="notes">Enter: abre a rodada 1 → Enter: começa → (revela sozinho quando todos respondem ou o tempo
+          acaba; Enter força) → Enter: ranking. Comente a meta que aparece na revelação. Depois → para seguir. ~80 s.</aside>
+      </section>
+
+      <!-- ═════════════ ATO 2 · CÂMERA E ESTRADA ═════════════ -->
+
+      <section class="ato" data-sec="2" data-timing="10">
+        <div class="num">02</div>
+        <h2>A câmera e a estrada</h2>
+        <p class="lead">Antes de olhar o lugar, os pros olham a foto. Depois, o chão.</p>
+        <aside class="notes">Segundo ato. ~10 s.</aside>
+      </section>
+
+      <!-- CÂMERA -->
+      <section data-sec="2" data-timing="45">
+        <div class="kicker">Meta · a câmera</div>
+        <h2>Cada foto tem a "assinatura" da câmera</h2>
+        <div class="grid g4">
+          <div class="card fragment sobe"><span class="tag">GEN 2</span><h3 style="margin-top:14px">A vovó</h3><p>Antiga, borrada, cores lavadas. Rara hoje: aparece em poucos lugares.</p></div>
+          <div class="card fragment sobe"><span class="tag">GEN 3</span><h3 style="margin-top:14px">A comum</h3><p>A mais vista no mundo, desde o fim dos anos 2000. Céu às vezes estourado.</p></div>
+          <div class="card fragment sobe"><span class="tag">GEN 4</span><h3 style="margin-top:14px">A nítida</h3><p>A mais nova (de 2017 em diante): cores vivas e muito detalhe.</p></div>
+          <div class="card fragment sobe"><span class="tag">TREKKER</span><h3 style="margin-top:14px">A mochila</h3><p>Uma pessoa a pé com a câmera nas costas: trilhas, montanhas, pontos turísticos.</p></div>
+        </div>
+        <div class="card acc fragment sobe" style="margin-top:34px">
+          <p style="font-size:38px; color:var(--text)">🌐 Onde <b>existe</b> Street View já é pista: são só cerca de 100 países. A China quase não tem, e na
+            África só alguns países foram fotografados.</p>
+        </div>
+        <aside class="notes">Pros reconhecem a geração da câmera pela qualidade da imagem. Se a foto é Gen 2, já sobram poucos
+          países. Cobertura também é pista. ~45 s.</aside>
+      </section>
+
+      <!-- O CARRO -->
+      <section data-sec="2" data-timing="40">
+        <div class="kicker">Meta · o carro</div>
+        <h2>Olhe para baixo: o carro do Google aparece</h2>
+        <div class="grid g2" style="gap:50px; align-items:center">
+          <div class="col">
+            <div class="card fragment sobe"><h3>🚙 Rack, antena, cor</h3><p>Em cada país rodou um carro diferente. Um pedacinho dele no canto da foto já basta.</p></div>
+            <div class="card fragment sobe"><h3>🌫️ Carro borrado</h3><p>Em alguns lugares o próprio carro foi desfocado, e isso também é assinatura.</p></div>
+            <div class="card acc fragment sobe"><h3>🤿 O "snorkel" do Quênia</h3><p>O carro do Quênia tem um snorkel (tubo de ar de off-road) que aparece na frente da imagem. Viu o tubo, clicou no Quênia.</p></div>
+          </div>
+          <div class="card fragment sobe" style="text-align:center">
+            <p class="big hl">"O profissional está olhando para dois pixels no canto da tela."</p>
+            <p style="margin-top:18px">⚠️ Metas mudam: quando o Google fotografa de novo, a meta some.</p>
+          </div>
+        </div>
+        <aside class="notes">O exemplo clássico é o snorkel do Quênia. Reforce que metas são do Google, não do país, e que
+          envelhecem quando a cobertura é refeita. ~40 s.</aside>
+      </section>
+
+      <!-- MÃO DE DIREÇÃO -->
+      <section data-sec="2" data-timing="45">
+        <div class="kicker">Pista · mão de direção</div>
+        <h2>Esquerda ou direita? A primeira pergunta</h2>
+        <div class="grid" style="grid-template-columns: 1.6fr 1fr; gap:50px; align-items:center">
+          <div class="mapa-mao" data-svg="maoInglesa"></div>
+          <div class="col">
+            <div class="legenda"><span><i style="background:var(--sec2)"></i>mão inglesa</span><span><i style="background:var(--terra)"></i>mão direita</span></div>
+            <p class="lead fragment sobe">Cerca de <b class="hl">75 países</b> dirigem pela esquerda, quase sempre por herança britânica.</p>
+            <p class="lead fragment sobe">Reino Unido, Irlanda, Japão, Austrália, Índia, Tailândia, Indonésia, África do Sul, Quênia…</p>
+            <p class="lead fragment sobe">Olhe os carros, o lado da estrada e para onde as placas estão viradas.</p>
+          </div>
+        </div>
+        <aside class="notes">Mão inglesa elimina a maior parte do mundo de uma vez. O Japão é a exceção famosa sem ser
+          ex-colônia britânica. ~45 s.</aside>
+      </section>
+
+      <!-- FAIXAS -->
+      <section data-sec="2" data-timing="45">
+        <div class="kicker">Pista · faixas pintadas</div>
+        <h2>A cor da tinta no asfalto</h2>
+        <div class="grid g4">
+          <div class="col fragment sobe">
+            <div class="estrada"><svg viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg-3)" /><path d="M120,300 L185,20 L215,20 L280,300Z" fill="var(--road)" /><path d="M128,300 L188,20" stroke="#fff" stroke-width="4" /><path d="M272,300 L212,20" stroke="#fff" stroke-width="4" /><path d="M196,300 L199,20 M204,300 L201,20" stroke="#ffc928" stroke-width="4" /></svg></div>
+            <h3>Central amarela</h3><p class="muted" style="font-size:31px">Américas: EUA, Canadá, Brasil, Argentina, México…</p>
+          </div>
+          <div class="col fragment sobe">
+            <div class="estrada"><svg viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg-3)" /><path d="M120,300 L185,20 L215,20 L280,300Z" fill="var(--road)" /><path d="M128,300 L188,20" stroke="#fff" stroke-width="4" /><path d="M272,300 L212,20" stroke="#fff" stroke-width="4" /><path d="M200,300 L200,20" stroke="#fff" stroke-width="5" stroke-dasharray="30 26" /></svg></div>
+            <h3>Tudo branco</h3><p class="muted" style="font-size:31px">Maior parte da Europa, Austrália, Rússia…</p>
+          </div>
+          <div class="col fragment sobe">
+            <div class="estrada"><svg viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg-3)" /><path d="M120,300 L185,20 L215,20 L280,300Z" fill="var(--road)" /><path d="M128,300 L188,20" stroke="#ffc928" stroke-width="5" /><path d="M272,300 L212,20" stroke="#ffc928" stroke-width="5" /><path d="M200,300 L200,20" stroke="#fff" stroke-width="5" stroke-dasharray="30 26" /></svg></div>
+            <h3>Borda amarela</h3><p class="muted" style="font-size:31px">África do Sul e vizinhos; a Irlanda também usa.</p>
+          </div>
+          <div class="col fragment sobe">
+            <div class="estrada"><svg viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg-3)" /><path d="M120,300 L185,20 L215,20 L280,300Z" fill="var(--road)" /><path d="M128,300 L188,20" stroke="#fff" stroke-width="4" /><path d="M272,300 L212,20" stroke="#fff" stroke-width="4" /><path d="M200,300 L200,20" stroke="#ffc928" stroke-width="5" stroke-dasharray="30 26" /></svg></div>
+            <h3>Amarela na Europa?</h3><p class="muted" style="font-size:31px">Noruega e Finlândia: as exceções que pegam todo mundo.</p>
+          </div>
+        </div>
+        <aside class="notes">Faixa central amarela = Américas quase sempre. Europa é branca, com Noruega e Finlândia de exceção.
+          Borda amarela = África do Sul e vizinhos. ~45 s.</aside>
+      </section>
+
+      <!-- AO VIVO · AQUECIMENTO 2 -->
+      <section class="vivo" data-sec="6" data-jogo="aquecimento-2" data-timing="65">
+        <span class="selo">AO VIVO · AQUECIMENTO 2</span>
+        <h2>Esquerda ou direita?</h2>
+        <p class="lead">15 segundos. Olhem os carros e a pintura do chão.</p>
+        <p class="dica"><kbd>Enter</kbd> avança o jogo · <kbd>→</kbd> volta para os slides</p>
+        <aside class="notes">Enter: abre a rodada → Enter: começa → Enter: ranking. Na revelação, comente os zigue-zagues
+          brancos britânicos. ~65 s.</aside>
+      </section>
+
+      <!-- ═════════════ ATO 3 · PLACAS E POSTES ═════════════ -->
+
+      <section class="ato" data-sec="3" data-timing="10">
+        <div class="num">03</div>
+        <h2>Placas e postes</h2>
+        <p class="lead">Coisas que o governo de cada país padronizou, ou seja: pistas perfeitas.</p>
+        <aside class="notes">Terceiro ato. ~10 s.</aside>
+      </section>
+
+      <!-- PARE -->
+      <section data-sec="3" data-timing="45">
+        <div class="kicker">Pista · placa de parada</div>
+        <h2>A mesma placa, cinco línguas</h2>
+        <div class="grid g5 placa-pare">
+          <div class="card fragment sobe" style="text-align:center"><svg viewBox="0 0 100 100"><polygon points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" fill="#c8102e" stroke="#fff" stroke-width="4" /><text x="50" y="62" text-anchor="middle" font-family="Inter" font-weight="800" font-size="27" fill="#fff">STOP</text></svg><h3>STOP</h3><p>A maioria do mundo: Europa, EUA, África, Ásia.</p></div>
+          <div class="card fragment sobe" style="text-align:center"><svg viewBox="0 0 100 100"><polygon points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" fill="#c8102e" stroke="#fff" stroke-width="4" /><text x="50" y="62" text-anchor="middle" font-family="Inter" font-weight="800" font-size="27" fill="#fff">PARE</text></svg><h3>PARE</h3><p>Brasil, Argentina, Chile, Peru, Colômbia…</p></div>
+          <div class="card fragment sobe" style="text-align:center"><svg viewBox="0 0 100 100"><polygon points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" fill="#c8102e" stroke="#fff" stroke-width="4" /><text x="50" y="62" text-anchor="middle" font-family="Inter" font-weight="800" font-size="27" fill="#fff">ALTO</text></svg><h3>ALTO</h3><p>México e boa parte da América Central.</p></div>
+          <div class="card fragment sobe" style="text-align:center"><svg viewBox="0 0 100 100"><polygon points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" fill="#c8102e" stroke="#fff" stroke-width="4" /><text x="50" y="62" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#fff">ARRÊT</text></svg><h3>ARRÊT</h3><p>Quebec, no Canadá (muitas vezes junto com STOP).</p></div>
+          <div class="card acc fragment sobe" style="text-align:center"><svg viewBox="0 0 100 100"><polygon points="4,8 96,8 50,94" fill="#c8102e" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg><span class="kanji-placa" data-svg="tomareKanji"></span><h3><span class="kanji-titulo" data-svg="tomareKanji"></span></h3><p>Japão: triângulo de cabeça para baixo.</p></div>
+        </div>
+        <aside class="notes">A cor e o formato são quase universais; a palavra muda. Guarde o ALTO e o triângulo japonês:
+          vão aparecer hoje. ~45 s.</aside>
+      </section>
+
+      <!-- ADVERTÊNCIA + PLACAS DE CARRO -->
+      <section data-sec="3" data-timing="45">
+        <div class="kicker">Pista · placas de aviso e de carro</div>
+        <h2>Losango ou triângulo? Faixa azul?</h2>
+        <div class="grid g2" style="gap:50px">
+          <div class="col">
+            <div class="row fragment sobe">
+              <svg viewBox="0 0 100 100" width="150" height="150"><rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" fill="#ffc928" stroke="#111" stroke-width="4" rx="4" /><path d="M42,62 L50,36 L58,62" fill="none" stroke="#111" stroke-width="6" /></svg>
+              <div><h3>Losango amarelo</h3><p class="muted" style="font-size:33px">Américas, Austrália, Japão.</p></div>
+            </div>
+            <div class="row fragment sobe">
+              <svg viewBox="0 0 100 100" width="150" height="150"><polygon points="50,6 96,90 4,90" fill="#fff" stroke="#c8102e" stroke-width="9" stroke-linejoin="round" /><path d="M42,76 L50,46 L58,76" fill="none" stroke="#111" stroke-width="6" /></svg>
+              <div><h3>Triângulo de borda vermelha</h3><p class="muted" style="font-size:33px">Europa, África, maior parte da Ásia.</p></div>
+            </div>
+            <div class="row fragment sobe">
+              <svg viewBox="0 0 100 100" width="150" height="150"><polygon points="50,6 96,90 4,90" fill="#ffc928" stroke="#c8102e" stroke-width="9" stroke-linejoin="round" /><path d="M42,76 L50,46 L58,76" fill="none" stroke="#111" stroke-width="6" /></svg>
+              <div><h3>Triângulo com fundo amarelo</h3><p class="muted" style="font-size:33px">Suécia, Finlândia, Polônia, Islândia…</p></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="row fragment sobe">
+              <svg viewBox="0 0 260 60" width="300"><rect x="1" y="1" width="258" height="58" rx="6" fill="#fff" stroke="#222" stroke-width="2" /><rect x="1" y="1" width="34" height="58" rx="6" fill="#1f4fb8" /><circle cx="18" cy="22" r="9" fill="none" stroke="#ffcc00" stroke-width="2.5" stroke-dasharray="2 2.7" /><text x="18" y="50" text-anchor="middle" font-family="Inter" font-weight="800" font-size="13" fill="#fff">D</text><text x="148" y="42" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="30" fill="#111">B·GN 2026</text></svg>
+              <div><h3>Faixa azul à esquerda</h3><p class="muted" style="font-size:33px">União Europeia.</p></div>
+            </div>
+            <div class="row fragment sobe">
+              <svg viewBox="0 0 260 60" width="300"><rect x="1" y="1" width="258" height="58" rx="6" fill="#ffd400" stroke="#222" stroke-width="2" /><text x="130" y="42" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="30" fill="#111">GN26 GEO</text></svg>
+              <div><h3>Amarela</h3><p class="muted" style="font-size:33px">Reino Unido (traseira) e Holanda.</p></div>
+            </div>
+            <div class="row fragment sobe">
+              <svg viewBox="0 0 260 70" width="300"><rect x="1" y="1" width="258" height="68" rx="6" fill="#fff" stroke="#222" stroke-width="2" /><rect x="1" y="1" width="258" height="16" rx="6" fill="#1f4fb8" /><text x="130" y="13" text-anchor="middle" font-family="Inter" font-weight="700" font-size="11" fill="#fff">BRASIL</text><text x="130" y="56" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="32" fill="#111">GEO2N26</text></svg>
+              <div><h3>Mercosul</h3><p class="muted" style="font-size:33px">Brasil, Argentina, Uruguai, Paraguai.</p></div>
+            </div>
+            <p class="faint fragment sobe" style="font-size:28px">O Google borra os números, mas a cor e o formato continuam visíveis.</p>
+          </div>
+        </div>
+        <aside class="notes">Losango amarelo = Américas/Austrália/Japão; triângulo = Europa e cia. Placa de carro: o número é
+          borrado, mas a cor e a faixa azul aparecem. ~45 s.</aside>
+      </section>
+
+      <!-- POSTES -->
+      <section data-sec="3" data-timing="45">
+        <div class="kicker">Pista · postes</div>
+        <h2>O poste mais nerd do mundo</h2>
+        <div class="grid g4">
+          <div class="card fragment sobe" style="text-align:center">
+            <svg viewBox="0 0 120 220" height="230"><rect x="10" y="20" width="100" height="6" fill="var(--faint)" /><path d="M52,10 h16 v210 h-16z" fill="#b9bec6" /><path d="M58,10 h4 v210 h-4z" fill="#8a9099" /><rect x="70" y="60" width="22" height="34" rx="4" fill="#7d858f" /><path d="M0,30 Q60,50 120,30" fill="none" stroke="var(--muted)" stroke-width="1.5" /></svg>
+            <h3>🇧🇷 Brasil</h3><p>Concreto em "duplo T", com transformador cinza pendurado.</p>
+          </div>
+          <div class="card fragment sobe" style="text-align:center">
+            <svg viewBox="0 0 120 220" height="230"><path d="M54,10 h12 v210 h-12z" fill="#c4c4bc" /><g fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M0,24 Q60,40 120,24" /><path d="M0,32 Q60,48 120,32" /><path d="M0,40 Q60,56 120,40" /><path d="M0,52 Q60,66 120,52" /><path d="M0,62 Q60,76 120,62" /></g><path d="M60,70 L110,220" stroke="#666" stroke-width="2" /><path d="M95,175 l12,-4 l6,49 l-12,4z" fill="#ffd400" /><path d="M97,184 l11,-4 M99,196 l11,-4 M101,208 l11,-4" stroke="#111" stroke-width="4" /></svg>
+            <h3>🇯🇵 Japão</h3><p>Concreto com uma teia de fios e capa listrada amarela e preta no cabo de apoio.</p>
+          </div>
+          <div class="card acc fragment sobe" style="text-align:center">
+            <svg viewBox="0 0 120 220" height="230"><path d="M48,10 h24 v210 h-24z" fill="#c9c9c2" /><g fill="var(--bg-2)"><rect x="54" y="40" width="12" height="16" rx="6" /><rect x="54" y="72" width="12" height="16" rx="6" /><rect x="54" y="104" width="12" height="16" rx="6" /><rect x="54" y="136" width="12" height="16" rx="6" /><rect x="54" y="168" width="12" height="16" rx="6" /></g><rect x="20" y="18" width="80" height="6" fill="var(--faint)" /></svg>
+            <h3>🇭🇺 Hungria</h3><p>Concreto <b>cheio de furos</b>. Viu furo, pensa em Hungria.</p>
+          </div>
+          <div class="card fragment sobe" style="text-align:center">
+            <svg viewBox="0 0 120 220" height="230"><path d="M53,10 h14 v210 h-14z" fill="#8b5e3c" /><rect x="14" y="28" width="92" height="8" fill="#6f4a2f" /><g fill="#d9d9d9"><rect x="18" y="20" width="6" height="9" /><rect x="57" y="20" width="6" height="9" /><rect x="96" y="20" width="6" height="9" /></g><rect x="68" y="60" width="26" height="40" rx="12" fill="#7d858f" /></svg>
+            <h3>🇺🇸 EUA</h3><p>Madeira, com travessa e transformador em formato de lata.</p>
+          </div>
+        </div>
+        <aside class="notes">Poste parece bobo, mas cada país tem o seu. O famoso é o poste húngaro com furos. ~45 s.</aside>
+      </section>
+
+      <!-- AO VIVO · AQUECIMENTO 3 -->
+      <section class="vivo" data-sec="6" data-jogo="aquecimento-3" data-timing="60">
+        <span class="selo">AO VIVO · AQUECIMENTO 3</span>
+        <h2>De onde é essa placa?</h2>
+        <p class="lead">Só uma placa na tela. Prestaram atenção?</p>
+        <p class="dica"><kbd>Enter</kbd> avança o jogo · <kbd>→</kbd> volta para os slides</p>
+        <aside class="notes">Enter: abre → Enter: começa → Enter: ranking. ~60 s.</aside>
+      </section>
+
+      <!-- ═════════════ ATO 4 · IDIOMAS ═════════════ -->
+
+      <section class="ato" data-sec="4" data-timing="10">
+        <div class="num">04</div>
+        <h2>Idiomas</h2>
+        <p class="lead">Você não precisa ler nada. Só reconhecer o desenho das letras.</p>
+        <aside class="notes">Quarto ato. ~10 s.</aside>
+      </section>
+
+      <!-- ALFABETOS -->
+      <section data-sec="4" data-timing="55">
+        <div class="kicker">Pista · alfabetos</div>
+        <h2>Reconheça pelo formato</h2>
+        <div class="grid g5" style="gap:20px">
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="cirilico"></div><h3>Cirílico</h3><p>Rússia, Ucrânia, Bulgária, Sérvia, Mongólia</p><span class="chave">procure Ж Я Щ Ы</span></div>
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="grego"></div><h3>Grego</h3><p>Grécia e Chipre</p><span class="chave">procure Θ Λ Σ Ω</span></div>
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="arabe"></div><h3>Árabe</h3><p>Norte da África e Oriente Médio</p><span class="chave">corrido, da direita p/ esquerda</span></div>
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="hebraico"></div><h3>Hebraico</h3><p>Israel</p><span class="chave">blocos quadrados, soltos</span></div>
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="hangul"></div><h3>Hangul</h3><p>Coreia do Sul</p><span class="chave">círculos e traços em blocos</span></div>
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="japones"></div><h3>Japonês</h3><p>Japão</p><span class="chave">curvinhas (kana) + ideogramas</span></div>
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="tailandes"></div><h3>Tailandês</h3><p>Tailândia</p><span class="chave">letras com lacinhos</span></div>
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="khmer"></div><h3>Khmer</h3><p>Camboja</p><span class="chave">mais enfeitado que o tailandês</span></div>
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="devanagari"></div><h3>Devanágari</h3><p>Índia e Nepal</p><span class="chave">uma linha reta por cima</span></div>
+          <div class="card alfa fragment sobe"><div class="glifo" data-svg="georgiano"></div><h3>Georgiano</h3><p>Geórgia</p><span class="chave">redondinho, sem linha em cima</span></div>
+        </div>
+        <aside class="notes">Não precisa ler: é reconhecimento de padrão. As palavras são nomes de capitais (Moscou, Atenas,
+          Cairo, Jerusalém, Seul…), e a japonesa é "tomare", da placa de pare. ~55 s.</aside>
+      </section>
+
+      <!-- LETRAS-CHAVE -->
+      <section data-sec="4" data-timing="45">
+        <div class="kicker">Pista · letras-chave</div>
+        <h2>No alfabeto latino, os acentos entregam</h2>
+        <div class="letras">
+          <div class="card letra fragment sobe"><div class="l">ã õ</div><div class="p">português</div></div>
+          <div class="card letra fragment sobe"><div class="l">ñ</div><div class="p">espanhol</div></div>
+          <div class="card letra fragment sobe"><div class="l">ß</div><div class="p">alemão</div></div>
+          <div class="card letra fragment sobe"><div class="l">ø æ</div><div class="p">dinamarquês, norueguês</div></div>
+          <div class="card letra fragment sobe"><div class="l">å</div><div class="p">sueco, norueguês, dinamarquês</div></div>
+          <div class="card letra fragment sobe"><div class="l">ł</div><div class="p">polonês</div></div>
+          <div class="card letra fragment sobe"><div class="l">ő ű</div><div class="p">húngaro</div></div>
+          <div class="card letra fragment sobe"><div class="l">ș ț</div><div class="p">romeno</div></div>
+          <div class="card letra fragment sobe"><div class="l">ğ ı</div><div class="p">turco</div></div>
+          <div class="card letra fragment sobe"><div class="l">ơ ư</div><div class="p">vietnamita</div></div>
+          <div class="card letra fragment sobe"><div class="l">ij</div><div class="p">holandês</div></div>
+          <div class="card letra fragment sobe"><div class="l">.br</div><div class="p">site num outdoor</div></div>
+        </div>
+        <p class="lead fragment sobe" style="margin-top:30px">Outdoor, fachada, placa de rua: <b class="hl">domínio de site</b> (.br, .ar, .mx, .pl) e <b class="hl">código de telefone</b> (+55, +54) também valem.</p>
+        <aside class="notes">Uma letra pode decidir o país. Exemplo: ő/ű só existem no húngaro. ~45 s.</aside>
+      </section>
+
+      <!-- AO VIVO · AQUECIMENTO 4 -->
+      <section class="vivo" data-sec="6" data-jogo="aquecimento-4" data-timing="55">
+        <span class="selo">AO VIVO · AQUECIMENTO 4</span>
+        <h2>Que alfabeto é esse?</h2>
+        <p class="lead">Não precisa ler. Só reconhecer!</p>
+        <p class="dica"><kbd>Enter</kbd> avança o jogo · <kbd>→</kbd> volta para os slides</p>
+        <aside class="notes">Enter: abre → Enter: começa → Enter: ranking. ~55 s.</aside>
+      </section>
+
+      <!-- ═════════════ ATO 5 · NATUREZA E SOL ═════════════ -->
+
+      <section class="ato" data-sec="5" data-timing="10">
+        <div class="num">05</div>
+        <h2>Natureza e sol</h2>
+        <p class="lead">Quando não tem placa nenhuma, o céu e o chão ainda falam.</p>
+        <aside class="notes">Quinto ato. ~10 s.</aside>
+      </section>
+
+      <!-- SOL -->
+      <section data-sec="5" data-timing="45">
+        <div class="kicker">Pista · o sol</div>
+        <h2>Para que lado está o sol?</h2>
+        <div class="grid g2" style="gap:50px; align-items:center">
+          <svg viewBox="0 0 700 500" width="100%">
+            <circle cx="350" cy="250" r="200" fill="var(--mar)" stroke="var(--line)" stroke-width="3" />
+            <path d="M150,250 H550" stroke="var(--sec5)" stroke-width="4" stroke-dasharray="14 10" />
+            <text x="560" y="258" font-family="Inter" font-size="24" fill="var(--sec5)">equador</text>
+            <g class="fragment sobe"><circle cx="350" cy="130" r="14" fill="var(--text)" /><path d="M350,144 V190" stroke="var(--text)" stroke-width="5" /><path d="M350,190 L350,236" stroke="var(--faint)" stroke-width="10" opacity=".5" />
+              <text x="380" y="120" font-family="Inter" font-weight="700" font-size="28" fill="var(--text)">Hemisfério Norte</text>
+              <text x="380" y="154" font-family="Inter" font-size="24" fill="var(--muted)">sol ao SUL ↓</text></g>
+            <g class="fragment sobe"><circle cx="350" cy="370" r="14" fill="var(--text)" /><path d="M350,384 V430" stroke="var(--text)" stroke-width="5" />
+              <text x="380" y="372" font-family="Inter" font-weight="700" font-size="28" fill="var(--text)">Hemisfério Sul</text>
+              <text x="380" y="406" font-family="Inter" font-size="24" fill="var(--muted)">sol ao NORTE ↑</text></g>
+            <g fill="#ffc928"><circle cx="300" cy="200" r="16" /><circle cx="300" cy="300" r="16" /></g>
+          </svg>
+          <div class="col">
+            <p class="lead fragment sobe">Fora dos trópicos, ao meio-dia o sol fica <b class="hl">ao sul</b> no hemisfério norte e <b class="hl">ao norte</b> no hemisfério sul.</p>
+            <p class="lead fragment sobe">Junte com uma placa de direção ("Norte", "N") ou com a sombra dos postes e você descobre o hemisfério.</p>
+            <p class="lead fragment sobe">☃️ Neve, céu nublado e dia curto puxam para longe do equador.</p>
+          </div>
+        </div>
+        <aside class="notes">É a pista mais "física". Se você sabe para onde é o norte (placa, bússola na tela), o lado do sol diz
+          o hemisfério. Perto do equador o sol fica quase em cima, então vale menos. ~45 s.</aside>
+      </section>
+
+      <!-- SOLO E PLANTAS -->
+      <section data-sec="5" data-timing="45">
+        <div class="kicker">Pista · solo e vegetação</div>
+        <h2>O chão também tem sotaque</h2>
+        <div class="grid g3">
+          <div class="card fragment sobe"><div class="ico">🟥</div><h3>Terra vermelha</h3><p>Brasil, interior da Austrália e boa parte da África.</p></div>
+          <div class="card fragment sobe"><div class="ico">🌿</div><h3>Eucalipto</h3><p>Nativo da Austrália, mas plantado em massa no Brasil, em Portugal e no Uruguai.</p></div>
+          <div class="card fragment sobe"><div class="ico">🌾</div><h3>Arrozal alagado</h3><p>Sudeste Asiático: Tailândia, Vietnã, Indonésia, Filipinas.</p></div>
+          <div class="card fragment sobe"><div class="ico">🌵</div><h3>Caatinga</h3><p>Galho seco, juazeiro, carnaúba: o sertão nordestino. Aqui é casa.</p></div>
+          <div class="card fragment sobe"><div class="ico">🌲</div><h3>Pinheiro + bétula</h3><p>Norte da Europa, Rússia e Canadá.</p></div>
+          <div class="card acc fragment sobe"><div class="ico">🌴</div><h3>Palmeira?</h3><p>Não prova nada: tem palmeira plantada do Brasil à Espanha. Pista fraca sozinha.</p></div>
+        </div>
+        <aside class="notes">Vegetação é ótima para regiões, mas cuidado com plantas plantadas pelo homem (eucalipto, palmeira).
+          Aproveite para falar da Caatinga: tem uma rodada da casa daqui a pouco. ~45 s.</aside>
+      </section>
+
+      <!-- AO VIVO · AQUECIMENTO 5 -->
+      <section class="vivo" data-sec="6" data-jogo="aquecimento-5" data-timing="75">
+        <span class="selo">AO VIVO · AQUECIMENTO 5</span>
+        <h2>Agora no mapa 📍</h2>
+        <p class="lead">Como no GeoGuessr de verdade: toque no mapa, dê zoom e confirme. Quanto mais perto, mais pontos.</p>
+        <p class="dica"><kbd>Enter</kbd> avança o jogo · <kbd>→</kbd> volta para os slides</p>
+        <aside class="notes">Primeira rodada de mapa: explique que dá para dar zoom com os botões ➕ ➖ e que precisa confirmar.
+          Na revelação, aparece o mapa com todos os palpites e o "turista perdido" 🤡. ~75 s.</aside>
+      </section>
+
+      <!-- ═════════════ CENA COMPETITIVA ═════════════ -->
+
+      <section data-sec="6" data-timing="40">
+        <div class="kicker">Enquanto isso, no mundo…</div>
+        <h2>Isso virou esporte</h2>
+        <div class="grid g2" style="gap:50px">
+          <div class="col">
+            <div class="card fragment sobe"><h3>⚔️ Duelos</h3><p>Dois jogadores começam com 6.000 de vida. A cada rodada, quem chuta mais longe perde a diferença de pontos em vida.</p></div>
+            <div class="card fragment sobe"><h3>🏆 Campeonato Mundial</h3><p>Os melhores do ranking disputam ao vivo, em NMPZ, com narração e plateia. A edição 2026 foi de 2 a 5 de setembro.</p></div>
+          </div>
+          <div class="col">
+            <div class="card acc fragment sobe"><span class="tag">CAMPEÃO 2024</span><h3 style="margin-top:14px">Blinky</h3></div>
+            <div class="card acc fragment sobe"><span class="tag">CAMPEÃO 2025</span><h3 style="margin-top:14px">Radu C</h3></div>
+            <p class="lead fragment sobe">Eles usam exatamente as pistas que vocês viram hoje, só que em 2 segundos.</p>
+          </div>
+        </div>
+        <aside class="notes">Mostre que é competitivo de verdade. (Atualize aqui o campeão de 2026, se quiser citar.) Gancho: agora é a vez de vocês. ~40 s.</aside>
+      </section>
+
+      <!-- ═════════════ O GRANDE JOGO ═════════════ -->
+
+      <section data-sec="6" data-timing="45">
+        <div class="kicker">O Grande Jogo</div>
+        <h2>15 rodadas, e nenhuma é igual</h2>
+        <div class="tipos">
+          <div class="card tipo fragment sobe"><div class="ico">📍</div><h3>Mapa</h3><p>Toque no mapa. Pontos por distância.</p></div>
+          <div class="card tipo fragment sobe"><div class="ico">🔍</div><h3>Zoom revelação</h3><p>A foto começa colada num detalhe e vai abrindo.</p></div>
+          <div class="card tipo fragment sobe"><div class="ico">👥</div><h3>Batalha de times</h3><p>🔴 × 🔵: o time que acertar mais leva bônus.</p></div>
+          <div class="card tipo fragment sobe"><div class="ico">🎰</div><h3>Aposta</h3><p>Aposte 100, 300, 500 ou ALL-IN.</p></div>
+          <div class="card tipo fragment sobe"><div class="ico">🗳️</div><h3>Multidão</h3><p>Vote, veja a sala, vote de novo.</p></div>
+          <div class="card tipo fragment sobe"><div class="ico">🧠</div><h3>Confie ou mude</h3><p>Trocar de resposta custa 100.</p></div>
+          <div class="card tipo fragment sobe"><div class="ico">⚡</div><h3>Rush</h3><p>A imagem some em 8 segundos.</p></div>
+          <div class="card tipo fragment sobe"><div class="ico">⚔️</div><h3>Duelo dos líderes</h3><p>Os 2 primeiros duelam. A sala aposta.</p></div>
+        </div>
+        <p class="lead fragment sobe" style="margin-top:30px">Resposta rápida vale mais · sequência de acertos dá bônus · mande reações 😂🔥 pelo celular · no fim tem prêmios 🎯⚡🔥📍🤡</p>
+        <aside class="notes">Passe rápido pelos tipos de rodada. O jogo explica cada uma na tela de introdução. ~45 s.</aside>
+      </section>
+
+      <!-- AO VIVO · O GRANDE JOGO -->
+      <section class="vivo" data-sec="6" data-jogo="grande-jogo" data-timing="1320">
+        <span class="selo">AO VIVO · O GRANDE JOGO</span>
+        <h2>Valendo! 🏆</h2>
+        <p class="lead">15 rodadas. Boa sorte!</p>
+        <p class="dica"><kbd>Enter</kbd> avança o jogo · <kbd>→</kbd> encerramento</p>
+        <aside class="notes">Enter em cada fase: abre a rodada → começa → (revela) → ranking → próxima. Consenso: Enter libera a
+          2ª votação e depois encerra. Confie ou mude: Enter pula para "tem certeza?", revela a dica e encerra. A rodada 🌊 é
+          pegadinha e passa sozinha. No fim aparecem o pódio e os prêmios. ~22 min.</aside>
+      </section>
+
+      <!-- ENCERRAMENTO -->
+      <section class="capa thanks" data-sec="6" data-timing="30">
+        <p class="lema" style="margin:0 0 30px">O QUE A GENTE APRENDEU HOJE</p>
+        <div class="row" style="gap:18px; flex-wrap:wrap; justify-content:center; max-width:1500px">
+          <span class="pill">🚗 mão de direção</span><span class="pill">🛣️ cor das faixas</span><span class="pill">🛑 PARE · STOP · ALTO</span>
+          <span class="pill">⚡ postes</span><span class="pill">🔤 alfabetos</span><span class="pill">ã ñ ő letras-chave</span>
+          <span class="pill">☀️ lado do sol</span><span class="pill">🟥 solo</span><span class="pill">📷 metas do Google</span>
+        </div>
+        <h1 style="font-size:130px; margin-top:60px">Obrigado! <span class="geo">🌍</span></h1>
+        <p class="sub">Observe. Pense. Arrisque.</p>
+        <p class="faint" style="font-size:20px; margin-top:50px">Fotos: capturas do Google Street View e Wikimedia Commons (Ridiculopathy, CC0; Dickelbers e <span class="autor-jp" data-svg="autorJp"></span>, CC BY-SA 4.0).
+          Mapas: Natural Earth.</p>
+        <aside class="notes">Recapitule as pistas, agradeça e convide para jogar GeoGuessr em casa. ~30 s.</aside>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="jogo" aria-hidden="true"><div class="barra" id="jogo-barra">jogo</div></div>
+  <div id="sala"></div>
+  <div class="deck-footer"><span id="footer-num"></span></div>
+
+  <script src="vendor/reveal/reveal.js"></script>
+  <script src="vendor/reveal/plugin/notes/notes.js"></script>
+  <script src="js/svgs.js"></script>
+  <script src="js/deck.js"></script>
+  <script src="js/jogo.js"></script>
+</body>
+
+</html>
