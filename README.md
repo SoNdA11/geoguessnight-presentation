@@ -4,6 +4,8 @@ Deck em **reveal.js 5.1.0**, 100% offline (bibliotecas, fontes e imagens em `ven
 Conta como os profissionais de GeoGuessr descobrem onde estão (metas e pistas) e embute o jogo
 [night-slides](https://github.com/SoNdA11/night-slides): o público joga pelo celular durante a palestra.
 
+**Online:** https://sonda11.github.io/geoguessnight-presentation/
+
 **Duração planejada: ~43 min.** São ~21 min de palestra com 5 aquecimentos ao vivo e ~22 min do Grande Jogo (15 rodadas).
 
 ## Apresentar
