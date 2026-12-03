@@ -6,7 +6,7 @@ Conta como os profissionais de GeoGuessr descobrem onde estão (metas e pistas) 
 
 **Online:** https://sonda11.github.io/geoguessnight-presentation/
 
-**Duração planejada: ~43 min.** São ~21 min de palestra com 5 aquecimentos ao vivo e ~22 min do Grande Jogo (15 rodadas).
+**Duração planejada: ~47 min.** São ~21 min de palestra com 5 aquecimentos ao vivo e ~26 min do Grande Jogo (18 rodadas).
 
 ## Apresentar
 
@@ -23,6 +23,7 @@ Conta como os profissionais de GeoGuessr descobrem onde estão (metas e pistas) 
 | `F` | tela cheia |
 | `T` | tema escuro (padrão) / claro, para projetor que lava as cores |
 | `U` | trocar a URL do jogo (ex.: `http://localhost:5173`) |
+| `M` | liga/desliga o som do jogo |
 | Shift+N | criar uma sala nova |
 
 ### Como o Enter funciona no jogo
@@ -35,7 +36,7 @@ As rodadas especiais também andam no Enter. **Multidão:** libera a 2ª votaç�
 **Confie ou mude:** pula para "tem certeza?", revela a dica e encerra. A rodada 🌊 é pegadinha e passa sozinha.
 
 A ordem das rodadas está em `night-slides/server/src/rounds.ts`: as 5 primeiras são os aquecimentos
-(uma por ato), depois vêm as 15 do Grande Jogo. Recarregar o deck volta para a mesma sala.
+(uma por ato), depois vêm as 18 do Grande Jogo. Recarregar o deck volta para a mesma sala.
 
 ### URL do jogo
 

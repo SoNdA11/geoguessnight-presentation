@@ -198,6 +198,12 @@ html[data-tema="claro"] .reveal-viewport::before { display: none; }
 .tipo .ico { font-size: 60px; margin-bottom: 6px; }
 .tipo h3 { font-size: 38px; }
 .tipo p { font-size: 28px !important; }
+/* 12 tipos (3 linhas): cards mais baixos */
+.tipos.doze { gap: 16px; }
+.tipos.doze .tipo { padding: 14px 22px; }
+.tipos.doze .tipo .ico { font-size: 46px; margin-bottom: 2px; }
+.tipos.doze .tipo h3 { font-size: 34px; }
+.tipos.doze .tipo p { font-size: 25px !important; margin-top: 4px; }
 .premios { display: flex; gap: 18px; flex-wrap: wrap; }
 .ajuda { font-size: 24px; color: var(--muted); }
 .ajuda td { padding: 6px 18px 6px 0; }
