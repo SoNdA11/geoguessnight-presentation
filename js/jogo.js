@@ -8,6 +8,7 @@
  *   Enter / G      avança o jogo (só nos slides ao vivo)
  *   Shift+N        cria uma sala nova (pede confirmação)
  *   U              troca a URL do jogo (ex.: http://localhost:5173 para testar)
+ *   M              liga/desliga o som do jogo
  *
  * URL do jogo: ?jogo=https://... na URL do deck, ou a salva com U, ou a padrão abaixo.
  */
@@ -32,7 +33,7 @@
     status = null;
     iframe = document.createElement("iframe");
     iframe.title = "GeoGuessNight · TV do jogo";
-    iframe.allow = "fullscreen";
+    iframe.allow = "fullscreen; autoplay"; // autoplay: os sons do jogo tocam dentro do iframe
     iframe.src = base + "/#/tv?host=1";
     camada.prepend(iframe);
     atualizar();
@@ -72,6 +73,7 @@
   }
   Reveal.addKeyBinding({ keyCode: 13, key: "Enter", description: "Avançar o jogo (slides ao vivo)" }, teclaAvancar);
   Reveal.addKeyBinding({ keyCode: 71, key: "G", description: "Avançar o jogo (slides ao vivo)" }, teclaAvancar);
+  Reveal.addKeyBinding({ keyCode: 77, key: "M", description: "Som do jogo liga/desliga" }, () => enviar("mute"));
   Reveal.addKeyBinding({ keyCode: 85, key: "U", description: "Trocar a URL do jogo" }, () => {
     const nova = window.prompt("URL do jogo (night-slides):", base);
     if (!nova) return;
